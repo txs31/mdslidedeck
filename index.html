@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Deck</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Editor View -->
+  <div id="editor-view">
+    <header class="editor-header">
+      <h1 class="logo">Slide Deck</h1>
+      <div class="header-actions">
+        <button id="btn-load-example" class="btn btn-secondary">Load Example</button>
+        <button id="btn-present" class="btn btn-primary">Present</button>
+      </div>
+    </header>
+    <div class="editor-container">
+      <div class="editor-pane">
+        <div class="pane-header">Markdown</div>
+        <textarea id="markdown-input" spellcheck="false" placeholder="Write your slides here...&#10;&#10;Separate slides with ---&#10;&#10;Use <!-- transition: fade|slide|zoom|flip --> for transitions&#10;Use <!-- notes: your notes --> for speaker notes"></textarea>
+      </div>
+      <div class="preview-pane">
+        <div class="pane-header">
+          Preview
+          <span id="preview-slide-nav">
+            <button id="btn-prev-preview" class="btn-icon" title="Previous slide">&larr;</button>
+            <span id="preview-slide-counter">1 / 1</span>
+            <button id="btn-next-preview" class="btn-icon" title="Next slide">&rarr;</button>
+          </span>
+        </div>
+        <div id="preview-container"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Presenter View -->
+  <div id="presenter-view" class="hidden">
+    <div id="slides-container"></div>
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <div id="presenter-controls">
+      <div id="slide-counter">1 / 1</div>
+      <div id="timer-display" title="Click to toggle mode">00:00</div>
+      <div class="control-buttons">
+        <button id="btn-notes" class="btn-icon-dark" title="Speaker Notes (S)">Notes</button>
+        <button id="btn-timer-toggle" class="btn-icon-dark" title="Toggle Timer (T)">Timer</button>
+        <button id="btn-fullscreen" class="btn-icon-dark" title="Fullscreen (F)">Fullscreen</button>
+        <button id="btn-exit" class="btn-icon-dark" title="Exit (Esc)">Exit</button>
+      </div>
+    </div>
+
+    <!-- Speaker Notes Panel -->
+    <div id="notes-panel" class="hidden">
+      <div class="notes-header">
+        <span>Speaker Notes</span>
+        <button id="btn-close-notes" class="btn-icon-dark">&times;</button>
+      </div>
+      <div id="notes-content">No notes for this slide.</div>
+    </div>
+
+    <!-- Timer Setup Modal -->
+    <div id="timer-modal" class="hidden">
+      <div class="modal-content">
+        <h3>Set Countdown Timer</h3>
+        <div class="timer-inputs">
+          <label>
+            Minutes:
+            <input type="number" id="timer-minutes" value="15" min="1" max="180">
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-timer-elapsed" class="btn btn-secondary">Elapsed Mode</button>
+          <button id="btn-timer-start" class="btn btn-primary">Start Countdown</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/parser.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/presenter.js"></script>
+  <script src="js/editor.js"></script>
+</body>
+</html>
